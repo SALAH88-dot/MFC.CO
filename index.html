@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VRFS | MIDDLESBROUGH FC</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #09090b;
+        --card: rgba(24, 24, 27, 0.6);
+        --accent: #ef4444;
+        --text: #f4f4f5;
+        --text-dim: #a1a1aa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; transition: all 0.3s ease; }
+    body { background-color: var(--bg); background-image: radial-gradient(circle at 50% -20%, #1f1f23, #09090b); color: var(--text); min-height: 100vh; }
+
+    /* Nav */
+    nav { position: fixed; top: 0; width: 100%; background: rgba(9, 9, 11, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid #27272a; z-index: 1000; padding: 20px 0; }
+    .nav-container { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+    .logo { font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; color: var(--accent); }
+    .nav-links button { background: none; border: none; color: var(--text-dim); font-weight: 600; padding: 10px 15px; cursor: pointer; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+    .nav-links button.active, .nav-links button:hover { color: var(--accent); }
+
+    /* Layout */
+    .page { display: none; padding: 120px 30px 50px; max-width: 1200px; margin: auto; animation: fadeIn 0.4s ease; }
+    .page.active { display: block; }
+    
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    h1, h2 { font-weight: 900; margin-bottom: 30px; font-size: 2.5rem; }
+    .glass-card { background: var(--card); backdrop-filter: blur(8px); border: 1px solid #27272a; border-radius: 16px; padding: 30px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+    
+    /* Components */
+    .item-row { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid #27272a; }
+    .pos { background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px; font-weight: 900; font-size: 0.7rem; margin-right: 15px; width: 35px; text-align: center; }
+    
+    .input-field { width: 100%; padding: 16px; margin: 10px 0; background: #18181b; border: 1px solid #3f3f46; color: white; border-radius: 8px; outline: none; }
+    .input-field:focus { border-color: var(--accent); }
+    .submit-btn { width: 100%; padding: 16px; background: var(--accent); color: white; border: none; font-weight: 800; cursor: pointer; border-radius: 8px; margin-top: 10px; text-transform: uppercase; }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(239, 68, 68, 0.3); }
+
+    /* Leagues Grid */
+    #league-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">MIDDLESBROUGH</div>
+        <div class="nav-links">
+            <button class="active" onclick="showPage('home', event)">Home</button>
+            <button onclick="showPage('roster', event)">Roster</button>
+            <button onclick="showPage('leagues', event)">Leagues</button>
+            <button onclick="showPage('apply', event)">Apply</button>
+        </div>
+    </div>
+</nav>
+
+<div id="home" class="page active">
+    <h1>Welcome to the Hub</h1>
+    <div class="glass-card">
+        <p style="font-size: 1.2rem; color: var(--text-dim);">Official team portal for Middlesbrough in the VRFS circuit. Use the navigation to view our roster, track our league history, and submit applications.</p>
+    </div>
+</div>
+
+<div id="roster" class="page">
+    <h2>Team Roster</h2>
+    <div class="grid">
+        <div class="glass-card">
+            <h3 style="margin-bottom:15px">DEFENSE</h3>
+            <div class="item-row"><span class="pos">GK</span>@S14.</div>
+            <div class="item-row"><span class="pos">LB</span>@ItzDutch</div>
+            <div class="item-row"><span class="pos">LB</span>@DMPHY</div>
+            <div class="item-row"><span class="pos">CB</span>@TRIZZY LOWKEY</div>
+            <div class="item-row"><span class="pos">CB</span>@dante</div>
+            <div class="item-row"><span class="pos">CB</span>@Kingz</div>
+            <div class="item-row"><span class="pos">RB</span>@ICARDI</div>
+        </div>
+        <div class="glass-card">
+            <h3 style="margin-bottom:15px">ATTACK</h3>
+            <div class="item-row"><span class="pos">CM</span>@Fuglas</div>
+            <div class="item-row"><span class="pos">CM</span>@SALAH.</div>
+            <div class="item-row"><span class="pos">LW</span>@India curry</div>
+            <div class="item-row"><span class="pos">LW</span>@Thierry Henry</div>
+            <div class="item-row"><span class="pos">ST</span>@Breadcrumbs</div>
+            <div class="item-row"><span class="pos">ST</span>@tjez 🕷️</div>
+            <div class="item-row"><span class="pos">RW</span>@Max Downman</div>
+        </div>
+    </div>
+</div>
+
+<div id="leagues" class="page">
+    <h2>League History</h2>
+    <div id="league-list"></div>
+</div>
+
+<div id="apply" class="page">
+    <h2>Join the Squad</h2>
+    <div class="glass-card" style="max-width: 600px;">
+        <input class="input-field" placeholder="Gamertag/Discord">
+        <input class="input-field" placeholder="Experience (e.g. 2 years)">
+        <input class="input-field" placeholder="Preferred Position">
+        <button class="submit-btn" onclick="alert('Application Sent!')">Submit Application</button>
+    </div>
+</div>
+
+<script>
+    const leagues = ["VDL PREM", "VDL CHAMPIONS", "VTO CHAMP", "VFL CHAMP", "VRLL UCL", "VRCL EUROPA", "VPL x VRFA", "VBLL WC", "VRFA FA CUP", "VDL CUP", "VBLL EFL 3", "VRLL CHAMP", "VBLL CHAMP", "VCFA CHAMP", "UVBL PREM", "VRDL PREM", "VUCL CARABAO", "VRAL UCL", "VSL SD WC", "SVL PREM", "VREL CHAMP", "VPLF PREM"];
+    const cont = document.getElementById('league-list');
+    leagues.forEach(l => cont.innerHTML += `<div class="glass-card" style="padding:15px; border-left:4px solid var(--accent); margin-bottom:0">${l}</div>`);
+
+    function showPage(id, event) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+</body>
+</html>
